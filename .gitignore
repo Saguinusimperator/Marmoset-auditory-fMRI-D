@@ -1,0 +1,12 @@
+# Track source code and documentation only.
+*
+!*/
+!*.m
+!*.py
+!*.sh
+!*.md
+!.gitignore
+!.gitattributes
+
+# Keep demo inputs and generated outputs local.
+/demo/

@@ -1,0 +1,12 @@
+function model_dirs = fit_run_glm(session_dir, all_run_ids, onset_file, estimate_model, selected_run_ids)
+% Original A3: one independent GLM per run, before activation/motion selection.
+if nargin < 4, estimate_model = true; end
+if nargin < 5, selected_run_ids = all_run_ids; end
+runs = make_bold_runs(session_dir,all_run_ids,selected_run_ids,onset_file);
+model_dirs = cell(1,numel(runs));
+for k = 1:numel(runs)
+    model_dirs{k} = fullfile(session_dir,'Functions',sprintf('%02d',runs(k).run_id));
+    spm_file = fit_bold_glm(runs(k),model_dirs{k},false);
+    if estimate_model, estimate_bold_glm(spm_file,'none'); end
+end
+end
